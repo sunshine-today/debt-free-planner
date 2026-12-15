@@ -57,11 +57,11 @@ button{font:inherit;font-weight:700;min-height:44px;border-radius:8px;padding:0 
 .track{height:14px;background:#fff1c9;border-radius:7px;overflow:hidden;margin-top:18px}
 .track i{display:block;height:100%;background:linear-gradient(90deg,#ffc000,#ff5a00,#e30613);width:0;transition:width .4s}
 .tl{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:6px}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero .card{order:-1}}
 </style>
 <header class="top" id="top">
   <div class="wrap nav"><a class="brand" href="#top"><img src="logo.png" alt="Sunshine Today"><b>Debt Free Planner</b></a>
-    <nav><a href="#how">How it works</a><a href="#plan">Planner</a><a href="#results">Debt-free date</a><a href="#purchase">Plan ahead</a></nav>
+    <nav><a href="#how">How it works</a><a href="#plan">Planner</a><a href="#purchase">Plan ahead</a><a href="#results">Debt-free date</a></nav>
   </div>
   <div class="wrap hero">
     <div>
@@ -71,9 +71,9 @@ button{font:inherit;font-weight:700;min-height:44px;border-radius:8px;padding:0 
       <ol class="steps">
         <li><a href="#plan"><b>Know your numbers</b><span>Enter your take-home pay and monthly cost of living.</span></a></li>
         <li><a href="#debts"><b>List every debt</b><span>Balance, interest rate and monthly payment for each loan and card.</span></a></li>
-        <li><a href="#results"><b>See your debt-free date</b><span>Your payoff order, interest cost and what's left each month.</span></a></li>
         <li><a href="#goal"><b>Set a goal</b><span>Add extra each month and watch the date move closer.</span></a></li>
         <li><a href="#purchase"><b>Plan ahead</b><span>Test a purchase, and add a bonus or a remodel by date.</span></a></li>
+        <li><a href="#results"><b>See your debt-free date</b><span>Your payoff order, interest cost and what's left each month.</span></a></li>
       </ol>
       <a class="cta" href="#plan">Start filling it in</a>
     </div>
@@ -154,26 +154,6 @@ main section{padding:48px 0 8px}
   <div class="tot"><span>Total debt <span id="dTot">$0</span></span><span>Monthly payments <span id="pTot">$0</span></span></div></div>
 </div></section>
 
-<style>
-.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
-.bars div{margin-bottom:12px}
-.bars span{display:flex;justify-content:space-between;font-size:15px}
-.bars em{display:block;height:12px;border-radius:6px;background:var(--line);margin-top:4px;overflow:hidden;font-style:normal}
-.bars em i{display:block;height:100%;border-radius:6px}
-.verdict{font-family:"Baloo 2";font-size:22px;font-weight:700;margin:0 0 16px}
-.order li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.order{list-style:none;margin:0;padding:0}
-.focus{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--hot);color:#fff;font-size:12px;font-weight:800}
-@media(max-width:820px){.res{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="results"><div class="wrap">
-  <div class="sh"><div><h2>Step 3: See your debt-free date</h2><p>Your budget, payoff order and interest. Updates as you type.</p></div></div>
-  <div class="res">
-    <div class="panel"><p class="verdict" id="verdict"></p><div class="bars" id="bars"></div></div>
-    <div class="panel"><h3>Payoff order</h3><ol class="order" id="order"></ol>
-      <p class="note" id="intNote"></p></div>
-  </div>
-</div></section>
 
 <style>
 .goal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center}
@@ -181,7 +161,7 @@ main section{padding:48px 0 8px}
 @media(max-width:820px){.goal{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="goal"><div class="wrap">
-  <div class="sh"><div><h2>Step 4: Set a goal</h2><p>Add a little extra each month and watch your debt-free date move closer.</p></div></div>
+  <div class="sh"><div><h2>Step 3: Set a goal</h2><p>Add a little extra each month and watch your debt-free date move closer.</p></div></div>
   <div class="panel goal">
     <div><div class="row"><label for="extra">Extra toward debt each month</label><input id="extra" inputmode="decimal" placeholder="$0"></div>
       <p class="note">Paid on top of your regular payments, to the highest interest rate first.</p></div>
@@ -205,7 +185,7 @@ main section{padding:48px 0 8px}
 @media(max-width:820px){.buy{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="purchase"><div class="wrap">
-  <div class="sh"><div><h2>Step 5: Plan ahead</h2><p>Test a purchase, and add money coming in or new debt by the month it happens.</p></div></div>
+  <div class="sh"><div><h2>Step 4: Plan ahead</h2><p>Test a purchase, and add money coming in or new debt by the month it happens.</p></div></div>
   <div class="buy">
     <div class="panel">
       <div class="row"><label for="pAmt">Purchase amount</label><input id="pAmt" inputmode="decimal" placeholder="$0"></div>
@@ -238,6 +218,32 @@ footer img{height:64px;width:auto;background:#fff;border-radius:12px;padding:6px
 footer{background:var(--grass);color:#fff;margin-top:56px;padding:28px 0;font-size:14px}
 @media(max-width:820px){.how{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.freebig{background:#fff;border:3px solid #222;border-radius:18px;padding:22px 26px;margin-bottom:20px;box-shadow:0 18px 40px rgba(120,70,0,.15)}
+.freebig small{display:block;color:var(--soft);font-weight:700}
+.freebig b{display:block;font:800 clamp(40px,7vw,64px)/1.05 "Baloo 2",sans-serif;color:var(--hot);margin:4px 0}
+.freebig span{color:var(--soft);font-weight:600}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.bars div{margin-bottom:12px}
+.bars span{display:flex;justify-content:space-between;font-size:15px}
+.bars em{display:block;height:12px;border-radius:6px;background:var(--line);margin-top:4px;overflow:hidden;font-style:normal}
+.bars em i{display:block;height:100%;border-radius:6px}
+.verdict{font-family:"Baloo 2";font-size:22px;font-weight:700;margin:0 0 16px}
+.order li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.order{list-style:none;margin:0;padding:0}
+.focus{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--hot);color:#fff;font-size:12px;font-weight:800}
+@media(max-width:820px){.res{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="results"><div class="wrap">
+  <div class="sh"><div><h2>Step 5: See your debt-free date</h2><p>Everything above, added up. Updates as you type.</p></div></div>
+  <div class="freebig"><small>Your debt-free date</small><b id="fDate">—</b><span id="fSub"></span></div>
+  <div class="res">
+    <div class="panel"><p class="verdict" id="verdict"></p><div class="bars" id="bars"></div></div>
+    <div class="panel"><h3>Payoff order</h3><ol class="order" id="order"></ol>
+      <p class="note" id="intNote"></p></div>
+  </div>
+</div></section>
+
 </main>
 <footer><div class="wrap"><img src="logo.png" alt="Sunshine Today"><div><b>BMartin - Sunshine Today LLC</b><br>Debt Free Planner. Estimates only, not financial advice. Your numbers are saved only in this browser.</div></div></footer>
 
@@ -308,6 +314,7 @@ function calc(){
   $("hSub").textContent=base.none?"Add a debt in Step 2":base.never?"Your payments don't cover the interest. Raise a payment or add extra.":base.months+" months from now, starting "+mName(start,true);
   $("hBar").style.width=base.none?"0":Math.min(100,base.months/120*100)+"%";
   $("hStart").textContent=mName(start);$("hEnd").textContent=mName(mAt(119))+" (10 yrs)";
+  $("fDate").textContent=dateTxt(base,true);$("fSub").textContent=base.none?"Add your debts in Step 2.":base.never?"Your payments don't cover the interest yet. Raise a payment or add extra in Step 3.":base.months+" months from now · "+usd(base.interest)+" total interest · "+usd(base.budget)+" a month to debt";
   $("hDebt").textContent=usd(total);$("hPay").textContent=usd(base.budget);$("hInt").textContent=usd(base.interest);
   // purchase
   const amt=num(S.pAmt);
