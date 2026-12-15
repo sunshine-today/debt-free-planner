@@ -233,7 +233,7 @@ footer{background:var(--grass);color:#fff;margin-top:56px;padding:28px 0;font-si
 {
 const $=id=>document.getElementById(id);
 const INCOME=["Paycheck 1","Paycheck 2","Other income"];
-const COSTS=["Rent / mortgage","Utilities","Groceries & household","Gas & car upkeep","Insurance","Phone & internet","Childcare","Subscriptions","Eating out","Medical","Clothing & personal care","Gifts & giving","Savings","Everything else"];
+const COSTS=["Rent","Utilities","Groceries & household","Gas & car upkeep","Insurance","Phone & internet","Childcare","Subscriptions","Eating out","Medical","Clothing & personal care","Gifts & giving","Savings","Everything else"];
 const SAMPLE={inc:[3800,1700,0],cost:[1450,220,650,260,310,140,0,45,200,60,80,50,150,100],extra:0,debts:[{n:"Car loan",b:14500,r:6.9,p:420},{n:"Credit card",b:6200,r:24.9,p:180},{n:"Personal loan",b:50000,r:7,p:1000}],pAmt:5000,pMon:0,plans:[{n:"Car repair",a:900,m:3,on:true}]};
 const BLANK={inc:[0,0,0],cost:COSTS.map(()=>0),extra:0,debts:[{n:"",b:0,r:0,p:0}],pAmt:0,pMon:0,plans:[]};
 let S;try{S=JSON.parse(localStorage.getItem("hdp1"))}catch(e){}
