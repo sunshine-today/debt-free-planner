@@ -163,6 +163,7 @@ main section{padding:48px 0 8px}
 .verdict{font-family:"Baloo 2";font-size:22px;font-weight:700;margin:0 0 16px}
 .order li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .order{list-style:none;margin:0;padding:0}
+.focus{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--hot);color:#fff;font-size:12px;font-weight:800}
 @media(max-width:820px){.res{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="results"><div class="wrap">
@@ -234,7 +235,7 @@ footer{background:var(--grass);color:#fff;margin-top:56px;padding:28px 0;font-si
 const $=id=>document.getElementById(id);
 const INCOME=["Paycheck 1","Paycheck 2","Other income"];
 const COSTS=["Rent","Utilities","Groceries & household","Gas & car upkeep","Insurance","Phone & internet","Childcare","Subscriptions","Eating out","Medical","Clothing & personal care","Gifts & giving","Savings","Everything else"];
-const SAMPLE={inc:[3800,1700,0],cost:[1450,220,650,260,310,140,0,45,200,60,80,50,150,100],extra:0,debts:[{n:"Car loan",b:14500,r:6.9,p:420},{n:"Credit card",b:6200,r:24.9,p:180},{n:"Personal loan",b:50000,r:7,p:1000}],pAmt:5000,pMon:0,plans:[{n:"Car repair",a:900,m:3,on:true}]};
+const SAMPLE={inc:[3800,1700,0],cost:[1450,220,650,260,310,140,0,45,200,60,80,50,150,100],extra:150,debts:[{n:"Credit card",b:6200,r:24.9,p:180},{n:"Car loan",b:14500,r:6.9,p:420},{n:"Personal loan",b:50000,r:7,p:1000}],pAmt:5000,pMon:0,plans:[{n:"Car repair",a:900,m:3,on:true}]};
 const BLANK={inc:[0,0,0],cost:COSTS.map(()=>0),extra:0,debts:[{n:"",b:0,r:0,p:0}],pAmt:0,pMon:0,plans:[]};
 let S;try{S=JSON.parse(localStorage.getItem("hdp1"))}catch(e){}
 let isSample=!S;S=S||structuredClone(SAMPLE);
@@ -307,13 +308,14 @@ function calc(){
   const mx=Math.max(inc,col+base.budget,1);
   const rows=[["Take-home income",inc,"#0a7ce8"],["Cost of living",col,"#ff8a00"],["Going to debt",base.budget,"#e30613"],["Left over",Math.max(0,left),"#3f8a0c"]];
   $("bars").innerHTML=rows.map(([l,v,c])=>`<div><span><b>${l}</b><b>${usd(v)}</b></span><em><i style="width:${v/mx*100}%;background:${c}"></i></em></div>`).join("");
+  const topR=Math.max(...S.debts.filter(d=>num(d.b)>0).map(d=>num(d.r)),-1);
   const ord=S.debts.map((d,i)=>({n:d.n||"Debt "+(i+1),b:num(d.b),r:num(d.r),o:base.off[i]})).filter(d=>d.b>0).sort((a,b)=>(a.o??999)-(b.o??999));
-  $("order").innerHTML=ord.length?ord.map(d=>`<li><span>${esc(d.n)} <span class="note">${d.r}%</span></span><b>${d.o!=null?mName(mAt(d.o)):"20+ yrs"}</b></li>`).join(""):"<li>Add your debts in Step 2.</li>";
+  $("order").innerHTML=ord.length?ord.map(d=>`<li><span>${esc(d.n)} <span class="note">${d.r}%</span>${d.r===topR?' <span class="focus">Paid first</span>':''}</span><b>${d.o!=null?mName(mAt(d.o)):"20+ yrs"}</b></li>`).join(""):"<li>Add your debts in Step 2.</li>";
   {const e=S.extra;S.extra=0;const nx=sim(planAdds());S.extra=e;const g=$("goalMsg");
    if(base.none)g.textContent="Add your debts in Step 2 first.";
    else if(num(e)>0&&!nx.none){const saved=nx.interest-base.interest,mo=nx.months-base.months;g.textContent=`An extra ${usd(num(e))} a month gets you debt-free in ${dateTxt(base,true)}${mo>0?`, ${mo} month${mo==1?"":"s"} sooner,`:""} and saves ${usd(saved)} in interest.`}
    else g.textContent=`Right now you're on track for ${dateTxt(base,true)}. Try adding $100 or $200 to see how much sooner you could be free.`;}
-  $("intNote").textContent=base.none?"":"Total interest until debt-free: "+usd(base.interest)+".";
+  $("intNote").textContent=base.none?"":"Every extra dollar, and every payment freed up when a debt is paid off, goes to the highest interest rate first. Total interest until debt-free: "+usd(base.interest)+".";
   save();
 }
 
