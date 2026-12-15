@@ -149,7 +149,7 @@ main section{padding:48px 0 8px}
 @media(max-width:700px){.debts thead{display:none}.debts tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px}.debts td{padding:0}.debts td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--soft)}.debts td:first-child{grid-column:1/-1}}
 </style>
 <section id="debts"><div class="wrap">
-  <div class="sh"><div><h2>Step 2: List every debt</h2><p>Extra money goes to the highest interest rate first. Paid-off payments roll to the next debt.</p></div><button id="addDebt" type="button">+ Add a debt</button></div>
+  <div class="sh"><div><h2>Step 2: List every debt</h2><p>Listed highest interest rate first, the order they get paid off. Extra money and paid-off payments roll down the list.</p></div><button id="addDebt" type="button">+ Add a debt</button></div>
   <div class="panel scroll"><table class="debts"><thead><tr><th>Name</th><th>Balance</th><th>Interest rate %</th><th>Monthly payment</th><th>Paid off by</th><th></th></tr></thead><tbody id="debtRows"></tbody></table>
   <div class="tot"><span>Total debt <span id="dTot">$0</span></span><span>Monthly payments <span id="pTot">$0</span></span></div></div>
 </div></section>
@@ -235,7 +235,7 @@ footer{background:var(--grass);color:#fff;margin-top:56px;padding:28px 0;font-si
 const $=id=>document.getElementById(id);
 const INCOME=["Paycheck 1","Paycheck 2","Other income"];
 const COSTS=["Rent","Utilities","Groceries & household","Gas & car upkeep","Insurance","Phone & internet","Childcare","Subscriptions","Eating out","Medical","Clothing & personal care","Gifts & giving","Savings","Everything else"];
-const SAMPLE={inc:[3800,1700,0],cost:[1450,220,650,260,310,140,0,45,200,60,80,50,150,100],extra:150,debts:[{n:"Credit card",b:6200,r:24.9,p:180},{n:"Car loan",b:14500,r:6.9,p:420},{n:"Personal loan",b:50000,r:7,p:1000}],pAmt:5000,pMon:0,plans:[{n:"Car repair",a:900,m:3,on:true}]};
+const SAMPLE={inc:[3800,1700,0],cost:[1450,220,650,260,310,140,0,45,200,60,80,50,150,100],extra:150,debts:[{n:"Credit card",b:6200,r:24.9,p:180},{n:"Car loan",b:14500,r:6.9,p:420},{n:"Personal loan",b:50000,r:6.5,p:1000}],pAmt:5000,pMon:0,plans:[{n:"Car repair",a:900,m:3,on:true}]};
 const BLANK={inc:[0,0,0],cost:COSTS.map(()=>0),extra:0,debts:[{n:"",b:0,r:0,p:0}],pAmt:0,pMon:0,plans:[]};
 let S;try{S=JSON.parse(localStorage.getItem("hdp1"))}catch(e){}
 let isSample=!S;S=S||structuredClone(SAMPLE);
@@ -249,7 +249,9 @@ const mName=(d,long)=>d.toLocaleDateString("en-US",{month:long?"long":"short",ye
 const monthOpts=sel=>Array.from({length:36},(_,i)=>`<option value="${i}"${i==sel?" selected":""}>${mName(mAt(i))}</option>`).join("");
 const fmtIn=v=>v?String(v):"";
 
+function sortDebts(){const before=S.debts.map(d=>d.n+d.r).join();S.debts.sort((a,b)=>num(b.r)-num(a.r));return before!==S.debts.map(d=>d.n+d.r).join()}
 function render(){
+  sortDebts();
   $("incomeRows").innerHTML=INCOME.map((l,i)=>`<div class="row"><label for="inc${i}">${l}</label><input id="inc${i}" data-k="inc" data-i="${i}" inputmode="decimal" placeholder="$0" value="${fmtIn(S.inc[i])}"></div>`).join("");
   $("costRows").innerHTML=COSTS.map((l,i)=>`<div class="row"><label for="cost${i}">${l}</label><input id="cost${i}" data-k="cost" data-i="${i}" inputmode="decimal" placeholder="$0" value="${fmtIn(S.cost[i])}"></div>`).join("");
   $("extra").value=fmtIn(S.extra);
@@ -336,6 +338,7 @@ document.addEventListener("click",e=>{
   if(t.dataset.del!=null){S.debts.splice(+t.dataset.del,1);if(!S.debts.length)S.debts.push({n:"",b:0,r:0,p:0});render()}
   if(t.dataset.delp!=null){S.plans.splice(+t.dataset.delp,1);render()}
 });
+$("debtRows").addEventListener("focusout",e=>{if(e.relatedTarget&&$("debtRows").contains(e.relatedTarget))return;if(sortDebts())render()});
 $("addDebt").onclick=()=>{S.debts.push({n:"",b:0,r:0,p:0});render()};
 $("addPlan").onclick=()=>{S.plans.push({n:"",a:0,m:0,on:true});render()};
 $("sampleBtn").onclick=()=>{S=structuredClone(SAMPLE);isSample=true;render()};
